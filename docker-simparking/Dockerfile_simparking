@@ -1,0 +1,21 @@
+FROM pytorch/pytorch
+
+RUN apt-get update && \
+    apt-get install -y wget && \
+    apt-get install -y nano && \
+    apt-get install -y joe && \
+    apt-get install -y git && \
+    apt-get install -y libgl1 libglib2.0-0 && \
+    apt-get install -y libtesseract-dev && \
+    apt-get install -y tesseract-ocr && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY ./requirements.txt .
+RUN pip3 install --no-cache-dir -r requirements.txt
+
+RUN rm -rf simparking/
+RUN git clone https://github.com/iabdioc/simparking
+
+EXPOSE 8888
+COPY ./arrencar_jupyter.sh .
+RUN chmod a+x arrencar_jupyter.sh

@@ -1,0 +1,25 @@
+GENERAR ELS ÀUDIOS 1.wav ... 10.wav AMB EL DOCKER TTS D'AINA
+============================================================
+
+1) Descarregar la imatge (uns 8 GB):
+
+   docker pull projecteaina/tts-api
+   docker image ls
+
+2) Arrencar el docker (aquesta consola es queda ocupada escoltant peticions):
+
+   docker run --shm-size=2gb -p 8080:8000 projecteaina/tts-api:latest
+
+   Espera que surti que el servidor està en marxa (Uvicorn running / Application startup complete).
+
+3) En UNA ALTRA consola, des d'aquesta carpeta (tts-numeros):
+
+   python generar_numeros.py
+
+   Han de sortir 10 línies "OK numeros/N.wav". Els àudios queden a numeros/.
+   (Si vols els 100 primers números: python generar_numeros.py 100)
+
+4) Comprova que se senten bé (obre algun .wav) i fes el zip amb:
+   generar_numeros.py  +  carpeta numeros/
+
+5) Per aturar el docker: Ctrl+C a la primera consola.

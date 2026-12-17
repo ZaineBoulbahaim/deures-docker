@@ -1,0 +1,12 @@
+imutils
+numpy
+opencv-python
+packaging
+pillow
+pytesseract
+pandas
+matplotlib
+seaborn
+scikit-learn
+jupyter
+kmeans-pytorch

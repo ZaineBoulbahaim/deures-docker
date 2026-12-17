@@ -1,0 +1,59 @@
+COMANDES PER EXECUTAR clusteringpytorch.py DINS DEL DOCKER
+==========================================================
+
+Requisit: tenir Docker instal·lat i aquesta carpeta (docker-simparking) a l'ordinador.
+Fes una captura de pantalla de cada pas, que les necessitaràs per a l'informe.
+
+
+1) GENERAR LA IMATGE (des de la carpeta docker-simparking, a la màquina host)
+--------------------------------------------------------------------------
+
+   cd docker-simparking
+   docker build -t simparking -f ./Dockerfile_simparking .
+   docker image ls
+
+   (La primera vegada descarrega pytorch/pytorch, uns 7-8 GB: pot trigar.)
+
+
+2) ARRENCAR EL DOCKER I ENTRAR-HI
+---------------------------------
+
+   docker run --name simparking -dit -p 8888:8888 -v ${PWD}:/workspace/carpeta_docker simparking:latest /bin/sh
+   docker ps
+   docker exec -it simparking /bin/bash
+
+   Nota: ${PWD} funciona a Linux/Mac i a PowerShell de Windows. A la consola cmd de Windows posa %cd% en comptes de ${PWD}.
+
+
+3) EXECUTAR L'SCRIPT (dins del docker)
+--------------------------------------
+
+   El fitxer data/registre_durada.csv no és a GitHub (.gitignore), per això primer s'ha d'executar la simulació:
+
+   cd /workspace/simparking/simulaciodades
+   python simulaciodades.py
+
+   cd /workspace/simparking/clusteringpytorch
+   python clusteringpytorch.py
+   ls img/
+
+
+4) COPIAR LES IMATGES A LA MÀQUINA HOST
+---------------------------------------
+
+   Opció A (volum compartit, dins del docker):
+   cp /workspace/simparking/clusteringpytorch/img/*.png /workspace/carpeta_docker/
+
+   Les imatges apareixen a la carpeta docker-simparking de la màquina host,
+   perquè carpeta_docker és un volum (-v) que apunta a aquesta carpeta.
+
+   Opció B (des de la màquina host, fora del docker):
+   docker cp simparking:/workspace/simparking/clusteringpytorch/img ./img
+
+
+5) SORTIR I ATURAR
+------------------
+
+   exit
+   docker stop simparking
+   docker rm simparking
