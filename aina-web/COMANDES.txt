@@ -1,33 +1,32 @@
 INTERFÍCIE WEB DEL PROJECTE AINA (Flask, port 8081)
 ===================================================
 
-Estructura (ja creada dins de html/):
-  html/bootstrap.sh, html/__init.py__, html/app.py,
-  html/templates/index.html, html/static/css/style.css, html/static/audio/
+Requisits a l'ordinador: Docker Desktop obert (en verd) i Python instal·lat.
 
-1) CONSOLA 1: arrencar el docker AINA-TTS (port 8080)
+FORMA FÀCIL
+-----------
+  Windows:     doble clic a  aina-web\arrencar.bat
+  Linux/Mac:   sh aina-web/arrencar.sh
 
-   docker run --shm-size=2gb -p 8080:8000 projecteaina/tts-api:latest
+  L'script fa sol:
+   1. Arrenca el docker projecteaina/tts-api al port 8080 (la 1a vegada el descarrega, ~8 GB).
+   2. Espera que l'API estigui a punt.
+   3. Instal·la Flask.
+   4. Obre el navegador a http://localhost:8081 i arrenca la web (app.py).
 
-2) CONSOLA 2: instal·lar Flask (només la primera vegada)
+  Després:
+   - Escriu un text en català i prem "Enviar". Se sent l'àudio.
+     >> CAPTURA 1: la web funcionant amb el text i el reproductor d'àudio.
+   - Obre la carpeta aina-web\html\static\audio\  (hi ha els .wav generats).
+     >> CAPTURA 2: l'explorador de fitxers amb els .wav.
 
-   pip install flask
+  Per aturar: tanca la finestra negra i executa  docker rm -f aina-tts
 
-3) CONSOLA 2: arrencar la web, des de la carpeta html/
-
-   cd aina-web/html
-
-   Linux/Mac:
-     chmod +x bootstrap.sh
-     ./bootstrap.sh
-
-   Windows (PowerShell):
-     python app.py
-
-4) Obre el navegador a http://localhost:8081
-   Escriu un text en català i prem "Enviar". Se sent l'àudio.
-   >> CAPTURA 1: la web funcionant amb el text i el reproductor d'àudio.
-
-5) Mira la carpeta html/static/audio/: hi ha els fitxers .wav generats
-   (un per cada text enviat, amb nom de 5 xifres a l'atzar).
-   >> CAPTURA 2: l'explorador de fitxers (o "ls static/audio") amb els .wav.
+FORMA MANUAL (el que fa l'script)
+---------------------------------
+  Consola 1:  docker run --shm-size=2gb -p 8080:8000 projecteaina/tts-api:latest
+  Consola 2:  pip install flask
+              cd aina-web/html
+              python app.py          (Windows)
+              ./bootstrap.sh         (Linux/Mac)
+  Navegador:  http://localhost:8081
