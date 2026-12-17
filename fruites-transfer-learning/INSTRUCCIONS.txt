@@ -1,0 +1,36 @@
+CLASSIFICACIÓ DE FRUITES AMB TRANSFER LEARNING (Google Colab)
+==============================================================
+
+El quadern fruites_transfer_learning.ipynb ja té els 13 passos fets.
+Només cal preparar el Drive, executar-lo a Colab i descarregar-lo amb les sortides.
+
+1) PREPARAR GOOGLE DRIVE (a l'arrel de "El meu Drive")
+   - Descarrega del campus fruits1.zip, fruits2.zip i nec.png ("Imatge de mostra").
+   - Descomprimeix els dos zips i crea UNA carpeta "fruits" amb les 4 subcarpetes:
+        fruits/apricot   fruits/kiwi   fruits/nectarine   fruits/peach
+     (fruits1 porta apricot i kiwi; fruits2 porta nectarine i peach)
+   - Puja a l'arrel del Drive:
+        fruits/        (la carpeta amb les 4 subcarpetes)
+        nec.png
+        fotos_meves/   (carpeta amb fotos de fruites fetes amb el mòbil, per al pas 13)
+
+2) OBRIR EL QUADERN A COLAB
+   - Ves a https://colab.research.google.com -> Fitxer -> Penja el quadern
+     i tria fruites_transfer_learning.ipynb
+   - Entorn d'execució -> Canvia el tipus d'entorn d'execució -> GPU (T4) -> Desa
+
+3) EXECUTAR-HO TOT
+   - Entorn d'execució -> Executa-ho tot
+   - A la primera cel·la et demanarà permís per accedir al Drive: accepta-ho.
+   - Triga uns 5 minuts amb GPU.
+
+4) REVISAR ELS RESULTATS
+   - Al pas 12 mira si el model 2 diu "nectarine" per a nec.png.
+   - Hi ha una prova addicional amb class_weight (pesos de classe).
+   - Si algun comentari no coincideix amb el que t'ha sortit (per exemple, si el
+     model 2 diu "peach"), adapta el text del comentari a la teva sortida.
+
+5) DESCARREGAR I LLIURAR
+   - Fitxer -> Baixa -> Baixa el fitxer .ipynb
+   - Torna'l a obrir (per exemple a Colab) i comprova que es veuen les sortides.
+   - Lliura aquest .ipynb al campus.
